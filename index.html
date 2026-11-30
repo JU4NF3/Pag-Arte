@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b2631">
+  <title>Paz Arte Color</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://videos.pexels.com">
+  <!-- Títulos: Fredoka · Texto: DM Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Filtro SVG que convierte el fondo blanco de una foto en transparente -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="recorte" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 -6 -6 0 16.8"/>
+    </filter>
+  </svg>
+
+  <!-- ================= HEADER ================= -->
+  <header id="header">
+    <div class="wrap nav">
+      <a href="#" class="brand">Paz Arte Color
+        <i aria-hidden="true"><b style="background:var(--rose)"></b><b style="background:var(--butter)"></b><b style="background:var(--sage)"></b><b style="background:var(--sky)"></b></i>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#tienda">Tienda</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#estudio-3d">Estudio 3D</a>
+        <a href="nosotros.html">Quiénes somos</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn i-search" id="searchBtn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn i-user" aria-label="Mi cuenta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+        <button class="icon-btn i-cart" id="cartBtn" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MENÚ MÓVIL ================= -->
+  <div class="mmenu" id="mmenu" aria-hidden="true">
+    <form class="msearch" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="searchInput" placeholder="Busca gorras, termos, llaveros…" aria-label="Buscar productos">
+      <button type="submit">Buscar</button>
+    </form>
+    <ul class="mlinks">
+      <li><a href="#tienda" data-mlink>Tienda <span style="background:var(--butter)">→</span></a></li>
+      <li><a href="#categorias" data-mlink>Categorías <span style="background:var(--rose)">→</span></a></li>
+      <li><a href="#estudio-3d" data-mlink>Estudio 3D <span style="background:var(--lilac)">→</span></a></li>
+      <li><a href="nosotros.html" data-mlink>Quiénes somos <span style="background:var(--sky)">→</span></a></li>
+    </ul>
+    <div class="mchips" id="mchips"></div>
+    <div class="mfoot">
+      <a href="#" class="btn btn-light">Mi cuenta</a>
+      <div class="socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+    </div>
+  </div>
+
+  <!-- ================= INTRO: VIDEO A PANTALLA COMPLETA ================= -->
+  <div class="intro" id="intro">
+    <div class="intro-media" id="introMedia">
+      <!-- Video real (vertical). En celular llena la pantalla; en computador se ve como una tarjeta
+           a la derecha y el fondo es el mismo video difuminado (se dibuja en el canvas). -->
+      <canvas class="intro-blur" id="introBlur" width="64" height="36" aria-hidden="true"></canvas>
+      <video id="introVideo" autoplay muted loop playsinline preload="auto"
+        src="videos/portada-pesebre.mp4" poster="videos/portada-pesebre-poster.jpg"></video>
+    </div>
+    <div class="intro-content" id="introContent">
+      <h1>
+        <span class="l1">Ponte un poco de <em>arte</em></span>
+        <span class="big" aria-label="color"><span>c</span><span>o</span><span>l</span><span>o</span><span>r</span></span>
+      </h1>
+      <div class="intro-side">
+        <p>Gorras, camisetas, chaquetas, termos, llaveros y objetos 3D. Estampados e impresos en 3D en nuestro taller.</p>
+        <div class="row">
+          <a href="#tienda" class="btn btn-light">Ir a la tienda <span class="go">→</span></a>
+          <a href="#categorias" class="btn btn-glass">Ver categorías</a>
+        </div>
+      </div>
+      <div class="intro-bottom">
+        <a href="#categorias" class="scroll-cue"><i></i> Desliza</a>
+        <div class="intro-meta">
+          <button class="vid-ctrl" id="vidCtrl" aria-label="Pausar video">
+            <svg class="pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+            <svg class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CINTA ================= -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="track">
+      <span>Estampado en serigrafía</span><span>Diseños propios</span><span>Impreso en 3D</span><span>Piezas únicas</span><span>Usa tu color</span>
+      <span>Estampado en serigrafía</span><span>Diseños propios</span><span>Impreso en 3D</span><span>Piezas únicas</span><span>Usa tu color</span>
+      <span>Estampado en serigrafía</span><span>Diseños propios</span><span>Impreso en 3D</span><span>Piezas únicas</span><span>Usa tu color</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <!-- ================= DESTACADOS (una sola sección, antes de la 01) =================
+         GORRAS a la izquierda; Hoodies y Termos a la derecha. Los productos se salen
+         del bloque por arriba. Estilos en css/styles.css → "DESTACADOS". -->
+    <section class="showcase" id="destacados" aria-label="Destacados de la temporada">
+      <div class="bigcap sc-gorras" id="gorras">
+        <h2>GORRAS</h2>
+        <!-- Copia de la palabra solo en contorno, encima de la gorra: así la parte tapada (la S) se sigue leyendo -->
+        <span class="bigcap-ghost" aria-hidden="true">GORRAS</span>
+        <div class="cutout cut-cap"><img src="img/productos/gorras/destacado/gorra-amarilla-recorte.jpg" alt="Gorra amarilla"></div>
+        <div class="bigcap-copy">
+          <span class="eyebrow" style="color:#7d4f42">Drop de temporada</span>
+          <p>Gorras de algodón con estampados de diseño propio. Ajuste perfecto, colores que combinan con todo.</p>
+          <div class="bigcap-chips">
+            <span class="pill">Ajustables</span><span class="pill">100% algodón</span><span class="pill">Estampadas</span>
+          </div>
+          <a href="#tienda" class="btn btn-solid" data-go="gorras" style="align-self:flex-start">Comprar gorras <span class="go">→</span></a>
+        </div>
+        <!-- Precio: se toma solo del precio más bajo de las gorras en productos.js; si ninguna tiene precio, se ve este -->
+        <div class="price-bubble"><div><small>desde</small><strong id="gorrasDesde">$45.000</strong></div></div>
+      </div>
+
+      <div class="promo pop sc-hoodies" style="background:var(--lilac)">
+        <div class="girl-frame"><img class="hoodie-girl" src="img/productos/hoodies/destacado/hoodie-blanco-chica.png" alt="Chica con hoodie blanco" width="520" height="1038"></div>
+        <span class="hoodie-tag" aria-hidden="true">Oversize ✿</span>
+        <div class="txt">
+          <span class="eyebrow" style="color:#5e4f72">Hoodies y chaquetas</span>
+          <h3>Cómodo, suave y con estilo.</h3>
+          <p>Hoodies y chaquetas de jean con estampados únicos.</p>
+          <a href="#tienda" class="btn btn-solid" data-go="hoodies">Ver hoodies <span class="go">→</span></a>
+        </div>
+      </div>
+
+      <div class="promo thermo sc-termos" id="thermo">
+        <span class="flake" id="flake">❄</span>
+        <div class="txt">
+          <span class="eyebrow" style="color:#3f4f5c">Termos y vasos</span>
+          <div class="temp" id="temp">24<small>h frío</small></div>
+          <h3 id="thermoTitle">Tu bebida, justo como te gusta.</h3>
+          <div class="toggle" role="group" aria-label="Temperatura">
+            <button class="on" data-t="cold">❄ Frío</button>
+            <button data-t="hot">☀ Caliente</button>
+          </div>
+          <a href="#tienda" class="btn btn-solid" data-go="termos">Ver termos <span class="go">→</span></a>
+        </div>
+        <div class="blob"><img id="thermoImg" src="img/productos/termos/termo-aro-morado/negro/termo-aro-morado-negro-1.jpg" alt="Termo negro con aro morado" style="object-position:50% 40%"></div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORÍAS ================= -->
+    <section id="categorias">
+      <div class="shead">
+        <span class="tag" style="--c:var(--butter)"><b>01</b> Explora</span>
+        <h2>Compra por <span class="pic"><img src="https://images.unsplash.com/photo-1777455163879-92852416eb36?auto=format&fit=crop&w=400&h=200&q=80" alt=""></span> <span class="o ink">categoría</span></h2>
+        <p class="aside"><i>↘</i>Ocho mundos, un mismo taller. Desliza y elige el tuyo.</p>
+      </div>
+      <div class="cats" id="cats"></div>
+    </section>
+  </main>
+
+  <main class="wrap">
+
+    <!-- ================= PRODUCTOS ================= -->
+    <section id="tienda">
+      <div class="shead">
+        <span class="tag" style="--c:var(--rose)"><b>02</b> Tienda</span>
+        <h2>Los más <span class="o ink">queridos</span> <span class="pic"><img src="https://images.unsplash.com/photo-1625708458528-802ec79b1ed8?auto=format&fit=crop&w=400&h=200&q=80" alt=""></span></h2>
+        <p class="aside"><i>↘</i>Toca cualquier producto para ver fotos, colores y tallas.</p>
+      </div>
+      <div class="filters" id="filters" role="tablist"></div>
+      <!-- Filtro "¿Para quién?": aparece solo en Camisetas, Hoodies y Chaquetas -->
+      <div class="audience" id="audience" hidden></div>
+      <div class="grid" id="productGrid"></div>
+      <div class="center"><button class="btn btn-solid" id="moreBtn">Ver todos los productos <span class="go">↓</span></button></div>
+    </section>
+
+    <!-- ================= ESTUDIO 3D ================= -->
+    <section id="estudio-3d" class="studio">
+      <div class="printer-vid">
+        <video data-src="videos/impresion-llaveros.mp4" poster="videos/impresion-llaveros-poster.jpg" muted loop playsinline></video>
+        <span>● Imprimiendo ahora</span>
+      </div>
+      <div class="shead light">
+        <span class="tag" style="--c:var(--lilac)"><b>03</b> Nuevo</span>
+        <h2>Objetos <span class="o">3D</span> que puedes girar</h2>
+        <p class="aside"><i>↻</i>Impresos capa por capa en material biodegradable. Arrastra el objeto para verlo por todos lados.</p>
+      </div>
+      <div class="studio-ui">
+        <div class="model-pills" id="modelPills">
+          <button data-model="vase" class="on">Jarrón Ola</button>
+          <button data-model="pot">Maceta Prisma</button>
+          <button data-model="keychain">Llavero Flor</button>
+        </div>
+        <div class="studio-info">
+          <h3 id="s3Name">Jarrón Ola</h3>
+          <div class="p3" id="s3Price">$89.000</div>
+          <p id="s3Desc"></p>
+        </div>
+        <div>
+          <div class="opt-label" style="color:#cfc7d4">Color: <span id="s3Color" style="color:var(--white)"></span></div>
+          <div class="swatches" id="s3Swatches"></div>
+        </div>
+        <div class="specs" id="s3Specs"></div>
+        <button class="btn btn-light" id="s3Add" style="align-self:flex-start">Agregar al carrito <span class="go">→</span></button>
+      </div>
+      <div class="stage" id="stage3d">
+        <canvas id="c3d" aria-label="Vista 3D interactiva del producto"></canvas>
+        <div class="loading3d">Cargando 3D…</div>
+        <div class="fallback"><img src="img/productos/objetos-3d/jarron-espiral/terracota/jarron-espiral-terracota-1.jpg" alt="Jarrón espiral impreso en 3D"></div>
+        <span class="hint"><b>👆</b> Arrastra para girar</span>
+      </div>
+    </section>
+
+    <!-- ================= ASÍ SE USA ================= -->
+    <section id="asi-se-usa">
+      <div class="shead">
+        <span class="tag" style="--c:var(--sky)"><b>05</b> Así se usa</span>
+        <h2>Arte que se <span class="o ink">lleva</span> puesto</h2>
+        <p class="aside"><i>↘</i>Nuestras piezas están hechas para salir a la calle. Toca una foto para ver qué lleva puesto.</p>
+      </div>
+      <div class="look">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1588516903922-b694c2153623?auto=format&fit=crop&w=900&h=1100&q=80" alt="Mujer con gorra frente al mar" loading="lazy">
+          <figcaption>Gorras <button data-open="gorra-amarilla">Ver</button></figcaption>
+        </figure>
+        <figure>
+          <video data-src="https://videos.pexels.com/video-files/16379958/16379958-uhd_2560_1440_50fps.mp4" muted loop playsinline></video>
+          <span class="vtag"><i></i> Video</span>
+          <figcaption>Hoodies <button data-open="hoodie-menta">Ver</button></figcaption>
+        </figure>
+        <div class="quote">
+          <p>“Me preguntan dónde compré mi gorra cada vez que salgo.”</p>
+          <small>— Valentina, Medellín ★★★★★</small>
+        </div>
+        <figure>
+          <img src="img/productos/chaquetas/chaqueta-arte-pop/azul/chaqueta-arte-pop-azul-1.jpg" alt="Chica de espalda con la Chaqueta Arte Pop" loading="lazy" style="object-position:50% 30%">
+          <figcaption>Chaqueta Arte Pop <button data-open="chaqueta-arte-pop">Ver</button></figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1773848091468-532f8cab5eb9?auto=format&fit=crop&w=1200&h=600&q=80" alt="Dos jóvenes frente a un mural de girasoles" loading="lazy">
+          <figcaption>Dúo Camisetas <button data-open="duo-camisetas">Ver</button></figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1761065002774-050397f39af9?auto=format&fit=crop&w=800&h=600&q=80" alt="Mujer llevando un bolso de tela ilustrado" loading="lazy">
+          <figcaption>Tote <button data-open="tote-ilustrado">Ver</button></figcaption>
+        </figure>
+        <!-- Fotos extra para completar el collage -->
+        <figure>
+          <img src="img/productos/termos/vaso-cafe-viaje-1.jpg" alt="Vasos de café para llevar en blanco y negro" loading="lazy">
+          <figcaption>Vaso de café <button data-open="vaso-cafe-viaje">Ver</button></figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="img/productos/objetos-3d/letra-nombre/rojo/letra-nombre-rojo-1.jpg" alt="Letra M roja con el nombre mapi impresa en 3D" loading="lazy" style="object-position:50% 55%">
+          <figcaption>Letra con Nombre <button data-open="letra-nombre">Ver</button></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= BENEFICIOS ================= -->
+    <section>
+      <div class="perks">
+        <div class="perk"><span class="ico" style="background:var(--rose)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 1 3 3c0 4-6 7-9 10l-4-4c3-3 6-9 10-9Z"/><path d="M8 12c-2 0-4 1.5-4 4 0 1.5-1 3-2 3 1.5 1.5 3.5 2 5 2 3 0 5-2 5-5"/></svg></span><div><h3>Diseño propio</h3><p>Cada estampado lo creamos nosotros.</p></div></div>
+        <div class="perk"><span class="ico" style="background:var(--butter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><h3>Envío nacional</h3><p>Empaque protegido y seguimiento de tu pedido.</p></div></div>
+        <div class="perk"><span class="ico" style="background:var(--sage)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg></span><div><h3>Pago fácil</h3><p>Tarjeta, transferencia o pago contra entrega.</p></div></div>
+        <div class="perk"><span class="ico" style="background:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><div><h3>Personalizado</h3><p>Pídenos tu diseño con nombre, frase o dibujo.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ================= NEWSLETTER ================= -->
+    <section>
+      <div class="news">
+        <span class="eyebrow" style="color:#3f4f5c">Newsletter</span>
+        <h2><span class="o">10%</span> en tu primera compra</h2>
+        <p>Suscríbete y entérate primero de nuevos drops, ediciones limitadas y descuentos.</p>
+        <form id="newsForm">
+          <input type="email" placeholder="Tu correo electrónico" required aria-label="Correo electrónico">
+          <button class="btn btn-solid" type="submit">Suscribirme</button>
+        </form>
+        <span class="msg" id="newsMsg"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="wrap">
+    <div class="foot">
+      <div class="foot-top">
+        <div>
+          <div class="brand">Paz Arte Color</div>
+          <p style="margin-top:12px; max-width:280px">Gorras, camisetas, chaquetas, termos, llaveros y objetos 3D con diseños propios.</p>
+        </div>
+        <div><h4>Tienda</h4><ul id="footCats"></ul></div>
+        <div><h4>Ayuda</h4><ul><li><a href="#">Envíos</a></li><li><a href="#">Cambios</a></li><li><a href="#">Guía de tallas</a></li><li><a href="#">Contacto</a></li></ul></div>
+        <div><h4>Nosotros</h4><ul><li><a href="nosotros.html">Quiénes somos</a></li><li><a href="#">Pedidos personalizados</a></li></ul></div>
+      </div>
+      <div class="foot-giant" aria-hidden="true">Paz Arte Color</div>
+      <div class="foot-bottom">
+        <span>© 2026 Paz Arte Color. Todos los derechos reservados.</span>
+        <div class="socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= DETALLE DE PRODUCTO ================= -->
+  <div class="overlay" id="overlay"></div>
+  <div class="pdp" id="pdp" role="dialog" aria-modal="true" aria-labelledby="pdpName">
+    <div class="pdp-gallery">
+      <div class="pdp-main" id="pdpMain">
+        <button class="close-btn pdp-close-float" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button class="pdp-nav prev" id="pdpPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+        <div class="photo"><img id="pdpImg" alt=""></div>
+        <button class="pdp-nav next" id="pdpNext" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        <div class="pdp-dots" id="pdpDots"></div>
+      </div>
+      <div class="pdp-thumbs" id="pdpThumbs"></div>
+    </div>
+    <div class="pdp-info">
+      <div class="pdp-top">
+        <div>
+          <span class="eyebrow" id="pdpCat"></span>
+          <h2 id="pdpName"></h2>
+        </div>
+        <button class="close-btn" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="pdp-price"><span id="pdpPrice"></span><span class="stars">★★★★★ 4.9</span></div>
+      <p class="pdp-desc" id="pdpDesc"></p>
+      <p class="stock-note" id="pdpStock"></p>
+      <button class="btn btn-ghost see3d" id="pdpSee3d"><span class="spin">↻</span> Girar en 3D</button>
+      <div>
+        <div class="opt-label">Color: <span id="pdpColorName"></span></div>
+        <div class="swatches" id="pdpSwatches"></div>
+      </div>
+      <div id="pdpSizesWrap">
+        <div class="opt-label">Talla</div>
+        <div class="sizes" id="pdpSizes"></div>
+      </div>
+      <div class="buy-row">
+        <div class="qty"><button id="qtyMinus" aria-label="Menos">−</button><span id="qtyVal">1</span><button id="qtyPlus" aria-label="Más">+</button></div>
+        <button class="btn btn-solid add-btn" id="pdpAdd">
+          <span class="label">Agregar al carrito</span>
+          <span class="done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>¡Agregado!</span>
+        </button>
+      </div>
+      <div class="pdp-perks"><span>✿ Diseño propio</span><span>Envío 2–5 días</span><span>Cambios gratis 30 días</span></div>
+      <div class="acc">
+        <details open><summary>Características</summary><dl class="specs-list" id="pdpSpecs"></dl></details>
+        <details><summary>Envíos y cambios</summary><p>Envío gratis desde $150.000. Si no te queda o no te encanta, lo cambias sin costo dentro de los 30 días.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CARRITO ================= -->
+  <aside class="cart is-empty" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-head">
+      <h2 id="cartTitle">Tu carrito<sup id="cartHeadCount">0</sup></h2>
+      <button class="close-btn" data-close aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="ship"><span id="shipText"></span><div class="ship-bar"><i id="shipBar"></i></div></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty">
+      <div class="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+      <h3>Tu carrito está vacío</h3>
+      <p>Llénalo de color: gorras, termos, llaveros y mucho más te esperan.</p>
+      <button class="btn btn-solid" data-close data-goto="tienda">Ir a la tienda <span class="go">→</span></button>
+    </div>
+    <div class="cart-foot">
+      <div class="sum-row"><span>Subtotal</span><span id="subTotal"></span></div>
+      <div class="sum-row"><span>Envío</span><span id="shipCost"></span></div>
+      <div class="sum-row total"><span>Total</span><strong id="grandTotal"></strong></div>
+      <button class="btn btn-solid checkout" id="checkoutBtn">Finalizar compra <span class="go">→</span></button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Datos de la tienda (aquí se agregan y editan los productos) -->
+  <script src="js/data/categorias.js"></script>
+  <script src="js/data/productos.js"></script>
+  <!-- Lógica de la página -->
+  <script src="js/comun.js"></script>
+  <script src="js/inicio.js"></script>
+
+  <!-- Estudio 3D (Three.js) -->
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="js/estudio-3d.js"></script>
+</body>
+</html>

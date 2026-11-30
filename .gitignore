@@ -1,0 +1,10 @@
+# Fotos originales sin recortar (respaldo local, la página no las usa)
+img/productos/*/originales/
+
+# Herramientas locales de vista previa
+.claude/
+
+# Archivos del sistema
+desktop.ini
+Thumbs.db
+.DS_Store

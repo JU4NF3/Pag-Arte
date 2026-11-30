@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3ec">
+  <title>Quiénes somos · Paz Arte Color</title>
+  <meta name="description" content="Paz Arte Color: un taller creativo que diseña, estampa e imprime en 3D. Ideas que se ven, marcas que conectan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://videos.pexels.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/nosotros.css">
+</head>
+<body class="page-nosotros">
+
+  <!-- ================= HEADER (igual en todas las páginas) ================= -->
+  <header id="header">
+    <div class="wrap nav">
+      <a href="index.html" class="brand">Paz Arte Color
+        <i aria-hidden="true"><b style="background:var(--rose)"></b><b style="background:var(--butter)"></b><b style="background:var(--sage)"></b><b style="background:var(--sky)"></b></i>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="index.html#tienda">Tienda</a>
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#estudio-3d">Estudio 3D</a>
+        <a href="nosotros.html" class="hot" aria-current="page">Quiénes somos</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn i-search" id="searchBtn" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn i-user" aria-label="Mi cuenta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+        <button class="icon-btn i-cart" id="cartBtn" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MENÚ MÓVIL ================= -->
+  <div class="mmenu" id="mmenu" aria-hidden="true">
+    <form class="msearch" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="searchInput" placeholder="Busca gorras, termos, llaveros…" aria-label="Buscar productos">
+      <button type="submit">Buscar</button>
+    </form>
+    <ul class="mlinks">
+      <li><a href="index.html#tienda" data-mlink>Tienda <span style="background:var(--butter)">→</span></a></li>
+      <li><a href="index.html#categorias" data-mlink>Categorías <span style="background:var(--rose)">→</span></a></li>
+      <li><a href="index.html#estudio-3d" data-mlink>Estudio 3D <span style="background:var(--lilac)">→</span></a></li>
+      <li><a href="nosotros.html" data-mlink>Quiénes somos <span style="background:var(--sky)">→</span></a></li>
+    </ul>
+    <div class="mchips" id="mchips"></div>
+    <div class="mfoot">
+      <a href="#" class="btn btn-light">Mi cuenta</a>
+      <div class="socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ================= PORTADA ================= -->
+    <section class="n-hero wrap">
+      <span class="n-tag reveal" style="--c:var(--rose)"><b>✿</b> Quiénes somos</span>
+      <h1 class="n-title">
+        <span class="reveal" style="--d:.05s">Ideas que se</span>
+        <span class="reveal" style="--d:.15s"><span class="n-pill"><video data-src="https://videos.pexels.com/video-files/34692310/14704406_1080_1920_30fps.mp4" muted loop playsinline></video></span> <span class="o">ven,</span></span>
+        <span class="reveal" style="--d:.25s">marcas que</span>
+        <span class="reveal" style="--d:.35s"><span class="grad-ink">conectan.</span> <span class="n-dot" aria-hidden="true"></span></span>
+      </h1>
+      <div class="n-hero-foot">
+        <p class="reveal" style="--d:.45s">Somos <b>Paz Arte Color</b>, un taller creativo que diseña, estampa e imprime en 3D. Convertimos ideas en objetos que se usan todos los días: gorras, camisetas, termos, llaveros y mucho más.</p>
+        <a href="#historia" class="n-scroll reveal" style="--d:.55s"><i>↓</i> Conoce nuestra historia</a>
+      </div>
+
+      <!-- collage: fotos y video que se salen de su sitio -->
+      <div class="n-collage" aria-hidden="true">
+        <figure class="c1 float"><img src="https://images.unsplash.com/photo-1777455163879-92852416eb36?auto=format&fit=crop&w=700&h=860&q=80" alt=""></figure>
+        <figure class="c2 float"><video data-src="https://videos.pexels.com/video-files/34888657/14781069_1920_1080_30fps.mp4" muted loop playsinline></video><span>● En el taller</span></figure>
+        <figure class="c3 float"><img src="img/productos/objetos-3d/jarron-espiral/terracota/jarron-espiral-terracota-1.jpg" alt=""></figure>
+        <figure class="c4 float"><img src="https://images.unsplash.com/photo-1600956054489-a23507c64a36?auto=format&fit=crop&w=600&h=600&q=80" alt=""></figure>
+        <div class="n-seal">
+          <svg viewBox="0 0 130 130"><defs><path id="circ2" d="M65,65 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+            <text font-size="12.5" font-weight="600" letter-spacing="2" fill="#2b2631" font-family="Fredoka, sans-serif"><textPath href="#circ2">DISEÑAMOS · ESTAMPAMOS · IMPRIMIMOS ·</textPath></text></svg>
+          <span>✿</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CINTA ================= -->
+    <div class="ribbon n-ribbon" aria-hidden="true">
+      <div class="track">
+        <span>Diseñamos</span><span>Estampamos</span><span>Imprimimos en 3D</span><span>Conectamos marcas</span>
+        <span>Diseñamos</span><span>Estampamos</span><span>Imprimimos en 3D</span><span>Conectamos marcas</span>
+        <span>Diseñamos</span><span>Estampamos</span><span>Imprimimos en 3D</span><span>Conectamos marcas</span>
+      </div>
+    </div>
+
+    <!-- ================= HISTORIA ================= -->
+    <!-- Los años y textos son de ejemplo: cámbialos por la historia real -->
+    <section class="n-story wrap" id="historia">
+      <div class="n-story-head">
+        <div class="shead">
+          <span class="tag" style="--c:var(--butter)"><b>01</b> Nuestra historia</span>
+          <h2>De una <span class="o ink">mesa</span> a un taller.</h2>
+        </div>
+        <p class="n-lead">Todo empezó con una camiseta blanca, una malla de serigrafía y muchas ganas de ver nuestras ideas puestas en algo real.</p>
+      </div>
+      <ol class="timeline">
+        <li class="reveal" style="--c:var(--rose)">
+          <span class="year">2019</span>
+          <div><h3>La primera camiseta</h3><p>Estampamos nuestra primera tanda en una mesa de cocina, para amigos y familia.</p></div>
+        </li>
+        <li class="reveal" style="--c:var(--butter)">
+          <span class="year">2021</span>
+          <div><h3>Nuestro propio taller</h3><p>Llegaron las primeras máquinas, las gorras, los termos y las primeras marcas que confiaron en nosotros.</p></div>
+        </li>
+        <li class="reveal" style="--c:var(--sage)">
+          <span class="year">2023</span>
+          <div><h3>Llega la impresión 3D</h3><p>Empezamos a crear jarrones, macetas y llaveros capa por capa.</p></div>
+        </li>
+        <li class="reveal" style="--c:var(--sky)">
+          <span class="year">2026</span>
+          <div><h3>La tienda en línea</h3><p>Hoy llevamos nuestros productos a todo el país, a un clic de distancia.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= LO QUE HACEMOS ================= -->
+    <section class="n-do wrap">
+      <div class="shead">
+        <span class="tag" style="--c:var(--sage)"><b>02</b> Lo que hacemos</span>
+        <h2>Tres formas de <span class="o ink">darle</span> color a todo.</h2>
+        <p class="aside"><i>↘</i>Cada pieza pasa por nuestras manos y nuestras máquinas antes de llegar a las tuyas.</p>
+      </div>
+      <div class="do-grid">
+        <article class="do-card reveal" style="--bg:var(--rose)">
+          <div class="do-media"><video data-src="https://videos.pexels.com/video-files/34888657/14781069_1920_1080_30fps.mp4" muted loop playsinline></video></div>
+          <span class="do-num">01</span>
+          <h3>Estampado</h3>
+          <p>Serigrafía y estampado sobre camisetas, hoodies, chaquetas, gorras y bolsos, con tintas de alta duración.</p>
+          <ul><li>Diseños propios</li><li>Colores que no se apagan</li><li>Tiradas cortas y largas</li></ul>
+        </article>
+        <article class="do-card reveal" style="--bg:var(--lilac); --d:.1s">
+          <div class="do-media"><video data-src="https://videos.pexels.com/video-files/855255/855255-hd_1920_1080_25fps.mp4" muted loop playsinline></video></div>
+          <span class="do-num">02</span>
+          <h3>Impresión 3D</h3>
+          <p>Jarrones, macetas, llaveros y piezas a medida impresas capa por capa en material biodegradable.</p>
+          <ul><li>Piezas a medida</li><li>PLA de origen vegetal</li><li>Prototipos y regalos</li></ul>
+        </article>
+        <article class="do-card reveal" style="--bg:var(--sky); --d:.2s">
+          <div class="do-media"><img src="img/productos/termos/termo-clasico-1.jpg" alt="Termos clásicos en azul, negro y gris" loading="lazy"></div>
+          <span class="do-num">03</span>
+          <h3>Productos para marcas</h3>
+          <p>Termos, gorras, camisetas y detalles con el logo de tu empresa o emprendimiento, listos para regalar o vender.</p>
+          <ul><li>Tu logo en cada pieza</li><li>Asesoría de diseño</li><li>Pedidos corporativos</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CÓMO TRABAJAMOS ================= -->
+    <section class="n-process">
+      <div class="wrap">
+        <div class="shead light">
+          <span class="tag" style="--c:var(--butter)"><b>03</b> Cómo trabajamos</span>
+          <h2>De tu idea a tus <span class="o">manos</span>.</h2>
+        </div>
+        <div class="steps-row">
+          <div class="pstep reveal"><span>01</span><h3>Nos cuentas</h3><p>Qué quieres hacer, para quién y cuántas piezas necesitas.</p></div>
+          <div class="pstep reveal" style="--d:.1s"><span>02</span><h3>Diseñamos</h3><p>Te mostramos cómo se verá antes de producir nada.</p></div>
+          <div class="pstep reveal" style="--d:.2s"><span>03</span><h3>Producimos</h3><p>Estampamos o imprimimos en 3D en nuestro taller.</p></div>
+          <div class="pstep reveal" style="--d:.3s"><span>04</span><h3>Te lo llevamos</h3><p>Empacado con cariño y enviado a todo el país.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VALORES ================= -->
+    <section class="n-values wrap">
+      <div class="shead">
+        <span class="tag" style="--c:var(--lilac)"><b>04</b> En lo que creemos</span>
+        <h2>Lo que nos <span class="o ink">mueve</span>.</h2>
+      </div>
+      <div class="values">
+        <div class="value reveal" style="--bg:var(--rose); --r:-4deg"><b>✿</b><h3>Color</h3><p>Creemos que un poco de color le cambia el día a cualquiera.</p></div>
+        <div class="value reveal" style="--bg:var(--butter); --r:3deg; --d:.08s"><b>★</b><h3>Calidad</h3><p>Materiales y tintas que aguantan el uso de todos los días.</p></div>
+        <div class="value reveal" style="--bg:var(--sage); --r:-2deg; --d:.16s"><b>♥</b><h3>Cercanía</h3><p>Hablamos contigo de tú a tú, de principio a fin.</p></div>
+        <div class="value reveal" style="--bg:var(--sky); --r:4deg; --d:.24s"><b>✦</b><h3>Creatividad</h3><p>Cada proyecto es una oportunidad de hacer algo nuevo.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= NÚMEROS ================= -->
+    <!-- Cifras de ejemplo: cámbialas por las reales -->
+    <section class="n-numbers wrap">
+      <div class="num reveal"><strong data-count="2000" data-prefix="+">0</strong><span>clientes felices</span></div>
+      <div class="num reveal" style="--d:.1s"><strong data-count="150" data-prefix="+">0</strong><span>marcas atendidas</span></div>
+      <div class="num reveal" style="--d:.2s"><strong data-count="8">0</strong><span>mundos de producto</span></div>
+      <div class="num reveal" style="--d:.3s"><strong data-count="100" data-suffix="%">0</strong><span>diseños propios</span></div>
+    </section>
+
+    <!-- ================= EQUIPO ================= -->
+    <!-- Reemplaza nombres, cargos y fotos (img/marca/) por los del equipo real -->
+    <section class="n-team wrap">
+      <div class="shead">
+        <span class="tag" style="--c:var(--peach)"><b>05</b> El equipo</span>
+        <h2>Las <span class="o ink">manos</span> detrás del color.</h2>
+        <p class="aside"><i>↘</i>Un equipo pequeño, con mucha tinta en los dedos.</p>
+      </div>
+      <div class="team">
+        <figure class="member reveal" style="--bg:var(--rose)"><div class="ph"><span>P</span></div><figcaption><h3>Nombre Apellido</h3><p>Fundadora · Diseño</p></figcaption></figure>
+        <figure class="member reveal" style="--bg:var(--sage); --d:.1s"><div class="ph"><span>A</span></div><figcaption><h3>Nombre Apellido</h3><p>Estampado y producción</p></figcaption></figure>
+        <figure class="member reveal" style="--bg:var(--lilac); --d:.2s"><div class="ph"><span>C</span></div><figcaption><h3>Nombre Apellido</h3><p>Impresión 3D</p></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= LLAMADO A LA ACCIÓN ================= -->
+    <section class="n-cta wrap">
+      <div class="cta-box reveal">
+        <div class="cta-blob b1"></div><div class="cta-blob b2"></div><div class="cta-blob b3"></div>
+        <span class="tag-plain">¿Tienes una marca o una idea?</span>
+        <h2>Hagamos que <span class="o">se vea.</span></h2>
+        <p>Cuéntanos qué tienes en mente y te ayudamos a convertirlo en un producto que la gente quiera usar.</p>
+        <div class="cta-row">
+          <a href="#" class="btn btn-solid">Escríbenos por WhatsApp <span class="go">→</span></a>
+          <a href="index.html#tienda" class="btn btn-light">Ver la tienda</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER (igual en todas las páginas) ================= -->
+  <footer class="wrap">
+    <div class="foot">
+      <div class="foot-top">
+        <div>
+          <div class="brand">Paz Arte Color</div>
+          <p style="margin-top:12px; max-width:280px">Gorras, camisetas, chaquetas, termos, llaveros y objetos 3D con diseños propios.</p>
+        </div>
+        <div><h4>Tienda</h4><ul id="footCats"></ul></div>
+        <div><h4>Ayuda</h4><ul><li><a href="#">Envíos</a></li><li><a href="#">Cambios</a></li><li><a href="#">Guía de tallas</a></li><li><a href="#">Contacto</a></li></ul></div>
+        <div><h4>Nosotros</h4><ul><li><a href="nosotros.html">Quiénes somos</a></li><li><a href="#">Pedidos personalizados</a></li></ul></div>
+      </div>
+      <div class="foot-giant" aria-hidden="true">Paz Arte Color</div>
+      <div class="foot-bottom">
+        <span>© 2026 Paz Arte Color. Todos los derechos reservados.</span>
+        <div class="socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CARRITO (compartido) ================= -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart is-empty" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-head">
+      <h2 id="cartTitle">Tu carrito<sup id="cartHeadCount">0</sup></h2>
+      <button class="close-btn" data-close aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="ship"><span id="shipText"></span><div class="ship-bar"><i id="shipBar"></i></div></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty">
+      <div class="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+      <h3>Tu carrito está vacío</h3>
+      <p>Llénalo de color: gorras, termos, llaveros y mucho más te esperan.</p>
+      <button class="btn btn-solid" data-close data-goto="tienda">Ir a la tienda <span class="go">→</span></button>
+    </div>
+    <div class="cart-foot">
+      <div class="sum-row"><span>Subtotal</span><span id="subTotal"></span></div>
+      <div class="sum-row"><span>Envío</span><span id="shipCost"></span></div>
+      <div class="sum-row total"><span>Total</span><strong id="grandTotal"></strong></div>
+      <button class="btn btn-solid checkout" id="checkoutBtn">Finalizar compra <span class="go">→</span></button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data/categorias.js"></script>
+  <script src="js/data/productos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/nosotros.js"></script>
+</body>
+</html>
